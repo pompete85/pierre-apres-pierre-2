@@ -1,0 +1,22 @@
+MA PETITE MAISON — Pierre après pierre (version 89)
+
+POUR ESSAYER SUR TON ORDINATEUR
+1. Fais un clic droit sur le fichier .zip > « Extraire tout… », puis ouvre le dossier extrait.
+2. Double-clique sur index.html.
+
+POUR LA METTRE EN LIGNE (GitHub Pages)
+1. Sur GitHub, crée un NOUVEAU dépôt public nommé : pierre-apres-pierre-2
+   (ne touche pas à ton dépôt actuel pierre-apres-pierre : l'ancien lien continue de fonctionner).
+2. « Add file > Upload files » : envoie TOUT le contenu du dossier (index.html, style.css, core.js, house.js,
+   suivi.js, data.js ET le dossier assets) — pas le zip lui-même.
+3. Settings > Pages > Branch : main, dossier « / (root) » > Save.
+4. Après 1 à 2 minutes, l'appli est sur : https://pompete85.github.io/pierre-apres-pierre-2/
+
+REPRISE DES DONNÉES
+Un testeur qui ouvre la nouvelle adresse sur le même appareil retrouve sa progression (départ, journées,
+pierres, récompenses, meubles). L'ancienne version n'est jamais modifiée.
+
+RÉGLAGES (fichier data.js, tout en bas)
+- kitPrice : prix affiché du kit de Noël (doit être le même que sur ton bouton PayPal)
+- kitButtonId : identifiant du bouton PayPal du kit
+- donateUrl : lien du bouton « Soutenir le projet »
