@@ -51,9 +51,9 @@ function place(n,o){
 }
 function drawAll(){
   const S=SC[cur];
-  $('bg').src='assets/bg/'+S.bg+'.webp';sceneEl.style.aspectRatio=S.bw+' / '+S.bh;
+  $('bg').src='./'+S.bg+'.webp';sceneEl.style.aspectRatio=S.bw+' / '+S.bh;
   world.innerHTML='';
-  inScene(cur).forEach(o=>{const n=document.createElement('img');n.className='obj'+(o.id===sel?' sel':'');n.src='assets/items/'+o.e+'.webp';n.alt=IT[o.e].n;n.draggable=false;n.dataset.id=o.id;world.appendChild(n);place(n,o)});
+  inScene(cur).forEach(o=>{const n=document.createElement('img');n.className='obj'+(o.id===sel?' sel':'');n.src='./'+o.e+'.webp';n.alt=IT[o.e].n;n.draggable=false;n.dataset.id=o.id;world.appendChild(n);place(n,o)});
   document.querySelectorAll('#places button').forEach(b=>b.classList.toggle('on',b.dataset.s===cur));
   showTools();
 }
