@@ -140,7 +140,7 @@ function renderShop(){
     const locked=i.kit&&!state.kit;
     const price=i.kit?(state.kit?'Inclus':'🔒 Dans le kit'):money(i.c)+' €';
     const dis=locked||(!i.kit&&balance()<i.c);
-    return `<div class="prod${locked?' locked':''}"><div class="th"><img loading="lazy" src="assets/items/${i.id}.webp" alt=""></div><b>${i.n}</b><span class="pr">${price}</span><button data-b="${i.id}" ${dis?'disabled':''}>${i.kit?'Poser':'Acheter'}</button></div>`}).join('');
+    return `<div class="prod${locked?' locked':''}"><div class="th"><img loading="lazy" src="./${i.id}.webp" alt=""></div><b>${i.n}</b><span class="pr">${price}</span><button data-b="${i.id}" ${dis?'disabled':''}>${i.kit?'Poser':'Acheter'}</button></div>`}).join('');
 }
 function buy(id){
   const I=IT[id];if(!I||balance()<priceOf(id)||(I.kit&&!state.kit))return;
