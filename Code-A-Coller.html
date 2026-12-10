@@ -1,0 +1,69 @@
+<!-- 1. A COLLER DANS <head> de index.html, juste avant </head> -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#fff7e6">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pierre après pierre">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+<!-- 2. A COLLER QUELQUE PART VISIBLE, ex : sous "Bienvenue chez toi" -->
+<div style="text-align:center; margin:14px 0; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+  <button id="btn-install" style="display:none; padding:12px 18px; border-radius:999px; border:0; background:#ff9f43; font-weight:700; cursor:pointer;">📱 Installer l'application</button>
+  <button id="btn-export" style="padding:12px 18px; border-radius:999px; border:0; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,.12); font-weight:700; cursor:pointer;">💾 Exporter ma progression</button>
+  <button id="btn-import" style="padding:12px 18px; border-radius:999px; border:0; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,.12); font-weight:700; cursor:pointer;">📥 Importer ma progression</button>
+  <input type="file" id="file-import" accept=".json,application/json" style="display:none">
+</div>
+<div id="msg-sync" style="text-align:center; font-size:14px; min-height:20px;"></div>
+
+<!-- 3. A COLLER JUSTE AVANT </body> -->
+<script>
+// --- PWA : installation ---
+let deferredPrompt = null;
+const btnInstall = document.getElementById('btn-install');
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault(); deferredPrompt = e; btnInstall.style.display = 'inline-block';
+});
+btnInstall.addEventListener('click', async () => {
+  if (!deferredPrompt) { alert("Sur iPhone : bouton Partager (en bas) > Ajouter à l'écran d'accueil.\nSur Android : menu ⋮ > Installer l'application."); return; }
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null; btnInstall.style.display = 'none';
+});
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+
+// --- Export / Import : sauvegarde TOUT le localStorage ---
+const msg = document.getElementById('msg-sync');
+function showMsg(t){ msg.textContent = t; setTimeout(()=>msg.textContent='', 5000); }
+
+document.getElementById('btn-export').addEventListener('click', () => {
+  const data = {};
+  for (let i=0; i<localStorage.length; i++){ const k = localStorage.key(i); data[k] = localStorage.getItem(k); }
+  const blob = new Blob([JSON.stringify({app:'pierre-apres-pierre', date:new Date().toISOString(), data}, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'ma-progression-pierre-apres-pierre.json';
+  a.click(); URL.revokeObjectURL(a.href);
+  showMsg('✅ Fichier téléchargé ! Envoie-le toi par mail / WhatsApp, puis ouvre-le sur ton autre appareil.');
+});
+
+document.getElementById('btn-import').addEventListener('click', () => document.getElementById('file-import').click());
+document.getElementById('file-import').addEventListener('change', (e) => {
+  const file = e.target.files[0]; if(!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      const data = parsed.data || parsed; // accepte les 2 formats
+      if(!data || typeof data !== 'object') throw new Error('fichier invalide');
+      if(!confirm('Remplacer la progression sur CET appareil par celle du fichier ?')) return;
+      Object.keys(data).forEach(k => localStorage.setItem(k, data[k]));
+      showMsg('✅ Progression importée ! La page va se recharger.');
+      setTimeout(()=>location.reload(), 800);
+    } catch(err){ alert('Oups, ce fichier ne semble pas être une sauvegarde valide.'); }
+  };
+  reader.readAsText(file);
+});
+</script>
